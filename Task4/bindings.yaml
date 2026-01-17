@@ -1,0 +1,29 @@
+# Иван получает права разработчика только в своем неймспейсе
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: developer-binding
+  namespace: tenant-services
+subjects:
+- kind: User
+  name: ivan
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: developer
+  apiGroup: rbac.authorization.k8s.io
+
+---
+# Петр получает права просмотра во всем кластере
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: analyst-binding
+subjects:
+- kind: User
+  name: petr
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: analyst
+  apiGroup: rbac.authorization.k8s.io
