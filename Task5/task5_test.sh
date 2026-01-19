@@ -1,11 +1,11 @@
 #!/bin/bash
 
 # Очистка
-echo "Cleaning up..."
+echo "Зачистка..."
 kubectl delete pods,services,networkpolicies --all
 
 # Создание целевых подов
-echo "Deploying applications..."
+echo "Создание целевых подов..."
 kubectl run front-end-app --image=nginx --labels role=front-end --expose --port 80
 kubectl run back-end-api-app --image=nginx --labels role=back-end-api --expose --port 80
 kubectl run admin-front-end-app --image=nginx --labels role=admin-front-end --expose --port 80
@@ -13,11 +13,11 @@ kubectl run admin-back-end-api-app --image=nginx --labels role=admin-back-end-ap
 
 # Создание тестового пода. 
 # Внимание: используем sleep infinity, чтобы контейнер точно не упал.
-echo "Deploying test-pod..."
+echo "Создание тестового пода..."
 kubectl run test-pod --image=alpine --labels role=front-end -- sh -c "sleep 3600"
 
 # Ожидание готовности
-echo "Waiting for all pods to be Ready..."
+echo "Ожидание готовности..."
 kubectl wait --for=condition=Ready pod --all --timeout=90s
 
 # Применение политик
